@@ -1,0 +1,1 @@
+PASS: 3530 files, 3457 Lean sources, import closure, local companion paths, fixed public pins, and three statement contracts.

@@ -1,0 +1,118 @@
+{
+  "tested_release_commit": "cc6512fac535c276f5e555406c2cf3077d80d375",
+  "paper": "2611.08073v1",
+  "lean": "leanprover/lean4:v4.35.0",
+  "compiler_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathematical_source_sha256": "51c63a27520b362948678ab8543fd1a6d09ddd38030a49f584956c88948cc536",
+  "public_dependency_inputs": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4.git",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  ],
+  "source_isolation": "Fresh clone of the uploaded release commit with no initial root or companion build outputs. Only pinned public dependency caches and the fixed toolchain were mounted read-only. All companion source was the bundled release source. The build container had no network.",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "lean --version; python3 --version; uname -sm; grep Cpus_allowed_list /proc/self/status"
+      ],
+      "exit": 0,
+      "seconds": 1.93
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "verification/check.py"
+      ],
+      "exit": 0,
+      "seconds": 25.54
+    },
+    {
+      "argv": [
+        "lake",
+        "resolve-deps"
+      ],
+      "exit": 0,
+      "seconds": 7.0
+    },
+    {
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 1942.87
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "ComparatorChecks.Solution"
+      ],
+      "exit": 0,
+      "seconds": 13.12
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "verification/Check.lean"
+      ],
+      "exit": 0,
+      "seconds": 7.3
+    }
+  ],
+  "initial_source_check": {
+    "release_commit": "24c5787a287aa1a1db0c18fd64d7d6fb88f97474",
+    "exit": 1,
+    "reason": "The minimal Python image lacked tomllib. Compilation was not reached."
+  },
+  "build_image_sha256": "sha256:82c3dcfc9064fc77f75cc08629c101d4f70cea9574e24aea0c96f9be11c5c3dc"
+}

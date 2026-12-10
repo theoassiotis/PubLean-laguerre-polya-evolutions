@@ -1,0 +1,7 @@
+check	exit	seconds
+environment	0	1.93
+source-check	0	25.54
+resolve-deps	0	7.0
+build	0	1942.87
+solution-build	0	13.12
+statement-and-axiom-check	0	7.3
