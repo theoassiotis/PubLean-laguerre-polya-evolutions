@@ -1,0 +1,23 @@
+name = "orbitalBetaRandomEntireCompat"
+buildDir = "../../../../.lake/vendor-build/orbitalBetaRandomEntireCompat"
+version = "0.1.0"
+defaultTargets = ["OrbitalBetaRandomEntire"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "lean-orbital-beta"
+path = "../.."
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "OV"
+srcDir = "upstream"
+
+[[lean_lib]]
+name = "OrbitalBetaRandomEntire"

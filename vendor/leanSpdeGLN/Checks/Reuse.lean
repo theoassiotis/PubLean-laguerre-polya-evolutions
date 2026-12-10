@@ -1,0 +1,88 @@
+module
+
+import LaguerreEvolution.Internal.ContinuousVectorItoFormula
+import LaguerreEvolution.Internal.ContinuousLocalItoObject
+import LaguerreEvolution.Internal.UniformItoSumLimit
+import MatrixBougerol.IndependentComplexBrownian
+import MatrixBougerol.NaturalMultiplicativeProcess
+import MatrixBougerol.ContinuousFiniteDriverItoProduct
+import MatrixBougerol.ContinuousFiniteBilinearCovariation
+import MatrixBougerol.ContinuousLocalItoLocality
+import MatrixBougerol.L2MartingaleLimit
+import InterlacingDiffusions.Stochastic.ConstructedBrownianDrivers
+import InterlacingDiffusions.Analysis.BrownianEntranceConsistency
+import InterlacingDiffusions.Kernel.KilledKarlinMcGregorMarkovLaw
+import InterlacingDiffusions.Kernel.ProcessDoobNormalization
+import InterlacingDiffusions.Stochastic.ScalarStartLaw.BrownianRestartVector
+import OrbitalBeta.Boundary.DixonAnderson
+import OrbitalBeta.Foundations.DixonAndersonDensity
+import OV.Proposition25
+import OV.Proposition56
+import HuaPickrell.BoundaryMatrixCorners
+import HuaPickrell.CheckpointTheorems
+
+open MeasureTheory ProbabilityTheory Filter
+open scoped NNReal Topology
+open InterlacingDiffusions.Stochastic
+
+example : ∃ B : ℝ≥0 → GaussianSequenceSample → ℝ, IsBrownianReal B gaussianSequenceMeasure :=
+  exists_constructedBrownian
+
+#check @LaguerreGeneral.Internal.vector_ito_C2_bounded_continuous
+#check @LaguerreGeneral.Internal.continuousLocalIto_spec
+#check @LaguerreGeneral.Internal.continuousAdapted_uniformItoSum_mean_square_tendsto
+#check @MatrixBougerol.IndependentComplexBrownian.quadratic_mean_square_tendsto
+#check @MatrixBougerol.NaturalMultiplicativeProcess.exists_natural_multiplicative_solution
+#check @MatrixBougerol.ContinuousFiniteDriverItoProduct.continuous_finite_driver_product_ito
+#check @MatrixBougerol.ContinuousFiniteBilinearCovariation.continuous_finite_bilinear_covariation_tendstoInMeasure
+#check @MatrixBougerol.ContinuousLocalItoLocality.continuousLocalIto_prefix_locality
+#check @MatrixBougerol.L2MartingaleLimit.l2MartingaleLimit_martingale
+#check @InterlacingDiffusions.Stochastic.constructedBrownianDrivers_contract
+#check @InterlacingDiffusions.brownianEntranceKernel_consistency
+#check @InterlacingDiffusions.killed_chamber_law_identification_of_markov
+#check @InterlacingDiffusions.ProcessDoobEigenData
+#check @InterlacingDiffusions.processDoob_probability_and_consistency
+#check @InterlacingDiffusions.Stochastic.brownianVectorFuture_contract_of_stoppingTime
+
+#print axioms LaguerreGeneral.Internal.vector_ito_C2_bounded_continuous
+#print axioms LaguerreGeneral.Internal.continuousLocalIto_spec
+#print axioms MatrixBougerol.NaturalMultiplicativeProcess.exists_natural_multiplicative_solution
+#print axioms MatrixBougerol.ContinuousFiniteDriverItoProduct.continuous_finite_driver_product_ito
+#print axioms MatrixBougerol.ContinuousFiniteBilinearCovariation.continuous_finite_bilinear_covariation_tendstoInMeasure
+#print axioms MatrixBougerol.ContinuousLocalItoLocality.continuousLocalIto_prefix_locality
+#print axioms MatrixBougerol.L2MartingaleLimit.l2MartingaleLimit_martingale
+#print axioms InterlacingDiffusions.Stochastic.constructedBrownianDrivers_contract
+#print axioms InterlacingDiffusions.brownianEntranceKernel_consistency
+#print axioms InterlacingDiffusions.killed_chamber_law_identification_of_markov
+#print axioms InterlacingDiffusions.processDoob_probability_and_consistency
+
+example {a : ℕ → ℝ} (h : Summable (fun i => (a i) ^ 2)) :
+    Differentiable ℂ (OV.canonicalProduct a) :=
+  OV.canonicalProduct_entire h
+
+noncomputable example : OV.Parameters ≃ₜ OV.LaguerrePolya := OV.parameterHomeomorphLP
+
+#check @OrbitalBeta.dixonAnderson_feller
+#check @OrbitalBeta.Foundations.dixonAnderson_coordinates_density_strict
+#check @OV.proposition_2_5_on_compacts
+#print axioms OrbitalBeta.dixonAnderson_feller
+#print axioms OrbitalBeta.Foundations.dixonAnderson_coordinates_density_strict
+#print axioms OV.proposition_2_5_on_compacts
+#print axioms OV.parameterHomeomorphLP
+#check @HuaPickrell.BoundaryMatrix.orbitalKernel_map_corner
+#check @HuaPickrell.BoundaryMatrix.orbitalKernel_map_spectralCorners
+#print axioms HuaPickrell.BoundaryMatrix.orbitalKernel_map_corner
+#print axioms HuaPickrell.BoundaryMatrix.orbitalKernel_map_spectralCorners
+#check @HuaPickrell.lemma42
+#check @HuaPickrell.lemma43
+#check @HuaPickrell.proposition44
+#check @HuaPickrell.theorem51
+#check @HuaPickrell.corollary53
+#check @HuaPickrell.canonicalBoundaryHP
+#print axioms HuaPickrell.lemma42
+#print axioms HuaPickrell.theorem51
+#print axioms HuaPickrell.canonicalBoundaryHP
+#print axioms LaguerreGeneral.Internal.continuousAdapted_uniformItoSum_mean_square_tendsto
+#print axioms MatrixBougerol.IndependentComplexBrownian.quadratic_mean_square_tendsto
+#print axioms InterlacingDiffusions.Stochastic.exists_constructedBrownian
+#print axioms OV.canonicalProduct_entire

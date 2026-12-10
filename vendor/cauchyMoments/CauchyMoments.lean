@@ -1,0 +1,173 @@
+/- Private formalisation of arXiv:2009.04752v2. -/
+module
+
+public import CauchyMoments.DifferenceOperator
+public import CauchyMoments.PolynomialUniqueness
+public import CauchyMoments.IntervalRecurrence
+public import CauchyMoments.IntervalUniqueness
+public import CauchyMoments.HahnDefinitions
+public import CauchyMoments.HahnDegree
+public import CauchyMoments.HahnRecurrence
+public import CauchyMoments.HahnReflection
+public import CauchyMoments.HahnComplex
+public import CauchyMoments.HahnIdentification
+public import CauchyMoments.BetaPrime
+public import CauchyMoments.QuadraticBeta
+public import CauchyMoments.MomentBasis
+public import CauchyMoments.WeightedPolynomialMoment
+public import CauchyMoments.CauchyPolynomialIntegral
+public import CauchyMoments.PseudoJacobiPolynomial
+public import CauchyMoments.PseudoJacobiSource
+public import CauchyMoments.PseudoJacobiOrthogonality
+public import CauchyMoments.PseudoJacobiRecurrence
+public import CauchyMoments.PseudoJacobiNorm
+public import CauchyMoments.PseudoJacobiKernel
+public import CauchyMoments.PseudoJacobiDensity
+public import CauchyMoments.OrthogonalEnsemble
+public import CauchyMoments.CauchyEigenvalueEnsemble
+public import CauchyMoments.PseudoJacobiDerivative
+public import CauchyMoments.PseudoJacobiMoment
+public import CauchyMoments.PseudoJacobiProductODE
+public import CauchyMoments.PseudoJacobiMellin
+public import CauchyMoments.MomentInitialValue
+public import CauchyMoments.RealMoment
+public import CauchyMoments.CauchyEigenvalueMoment
+public import CauchyMoments.EigenvalueMomentReal
+public import CauchyMoments.MomentRecurrence
+public import CauchyMoments.NormalizedMomentRecurrence
+public import CauchyMoments.MomentHahnIdentification
+public import CauchyMoments.PositiveRational
+public import CauchyMoments.RationalPolynomialFamilies
+public import CauchyMoments.RationalKernel
+public import CauchyMoments.ScaledMoment
+public import CauchyMoments.GammaPrefactor
+public import CauchyMoments.AllParameterHahn
+public import CauchyMoments.AllParameterConsequences
+public import CauchyMoments.HermitianCoordinates
+public import CauchyMoments.HermitianSpectralFunctions
+public import CauchyMoments.CauchyEnsembleNormalization
+public import CauchyMoments.HermitianCauchyMeasure
+public import CauchyMoments.InterlacingVandermonde
+public import CauchyMoments.WeylJacobian
+public import CauchyMoments.ComplexBorderIntegration
+public import CauchyMoments.HermitianBorderCoordinates
+public import CauchyMoments.HermitianBorderRadial
+public import CauchyMoments.HermitianBorderSpectralIntegration
+public import CauchyMoments.HermitianBorderSpectrum
+public import CauchyMoments.HermitianClassObservables
+public import CauchyMoments.HermitianConjugation
+public import CauchyMoments.HermitianMatrixMoment
+public import CauchyMoments.HermitianObservableMeasurability
+public import CauchyMoments.HermitianSpectralCoefficients
+public import CauchyMoments.HermitianSpectralMeasure
+public import CauchyMoments.SecularIntegration
+public import CauchyMoments.SecularInterlacing
+public import CauchyMoments.SecularJacobian
+public import CauchyMoments.SymmetricChamberIntegration
+public import CauchyMoments.WeylConstants
+public import CauchyMoments.WeylIntegration
+public import CauchyMoments.WeylInterlacingIntegration
+public import CauchyMoments.PolynomialShiftRoots
+public import CauchyMoments.HahnZeros
+public import CauchyMoments.MomentZeros
+
+public import CauchyMoments.CayleyScalar
+public import CauchyMoments.HermitianComplexAlgebra
+public import CauchyMoments.CayleyMatrix
+public import CauchyMoments.CayleyTopology
+public import CauchyMoments.CayleyWeight
+public import CauchyMoments.HermitianCauchyBase
+
+public import CauchyMoments.HermitianMeasureInvariance
+public import CauchyMoments.PhaseMobius
+public import CauchyMoments.CayleyConjugation
+public import CauchyMoments.CayleyPhase
+public import CauchyMoments.ComplexScalarIntegration
+public import CauchyMoments.CayleyPhaseMeasurability
+public import CauchyMoments.CayleyPhaseJacobian
+public import CauchyMoments.CayleyPhaseInvariance
+public import CauchyMoments.UnitaryDiagonalization
+public import CauchyMoments.CayleyHaarInvariance
+public import CauchyMoments.CayleyHaar
+
+public import CauchyMoments.CircularNormalizer
+public import CauchyMoments.CircularJacobiMeasure
+public import CauchyMoments.CircularJacobiTransport
+
+public import CauchyMoments.CayleyAngles
+public import CauchyMoments.CircularJacobiChart
+public import CauchyMoments.CircularEigenangles
+public import CauchyMoments.CircularCauchyMoment
+public import CauchyMoments.Corollary44
+
+public import CauchyMoments.GeneralizedCauchyDensity
+public import CauchyMoments.GeneralizedCauchyEnsemble
+public import CauchyMoments.GeneralizedCauchyRational
+public import CauchyMoments.GeneralizedCauchyKernelODE
+public import CauchyMoments.CauchyDensityDerivatives
+public import CauchyMoments.Proposition51
+
+public import CauchyMoments.BesselDerivatives
+public import CauchyMoments.RealBessel
+public import CauchyMoments.BesselMomentConstants
+public import CauchyMoments.BesselLimitDensity
+
+public import CauchyMoments.BesselRecurrence
+public import CauchyMoments.BesselZeroBound
+public import CauchyMoments.BesselInfinityBound
+public import CauchyMoments.BesselProductIntegrability
+public import CauchyMoments.BesselMomentConvergence
+
+public import CauchyMoments.BesselBounded
+public import CauchyMoments.BesselGaussianSeries
+public import CauchyMoments.BesselGaussianCoefficients
+public import CauchyMoments.BesselGaussianIntegral
+public import CauchyMoments.InverseGammaIntegral
+public import CauchyMoments.BesselMellinIntegrability
+public import CauchyMoments.BesselMellinKernel
+public import CauchyMoments.BesselMellinIntegral
+
+public import CauchyMoments.BesselProductBoundary
+public import CauchyMoments.BesselWeightedEnergy
+public import CauchyMoments.BesselProductRelations
+public import CauchyMoments.BesselSquareShift
+public import CauchyMoments.BesselMomentSquareReduction
+
+public import CauchyMoments.BesselSquareCoefficients
+public import CauchyMoments.BesselSquareSeries
+public import CauchyMoments.RealQuadraticPower
+public import CauchyMoments.BesselSonineSeries
+public import CauchyMoments.BesselSonineTerms
+public import CauchyMoments.BesselSonineIntegral
+public import CauchyMoments.BesselMellinScaling
+public import CauchyMoments.BesselSonineMellinKernel
+public import CauchyMoments.BesselSquareWeber
+public import CauchyMoments.Proposition64
+
+public import CauchyMoments.JacobiFallingRatio
+public import CauchyMoments.JacobiBesselSeries
+public import CauchyMoments.JacobiReversePolynomial
+public import CauchyMoments.JacobiBesselError
+public import CauchyMoments.JacobiBesselUniformLimit
+public import CauchyMoments.JacobiBesselAsymptotic
+
+public import CauchyMoments.GammaRatioLimit
+public import CauchyMoments.CauchyScalingWeight
+public import CauchyMoments.CauchyDensityScaleConstant
+public import CauchyMoments.ScaledPolynomialWronskian
+public import CauchyMoments.ScaledCauchyDensity
+public import CauchyMoments.CauchyBesselProfileWronskian
+public import CauchyMoments.Theorem61
+
+public import CauchyMoments.CauchyTopNormRatio
+public import CauchyMoments.CauchyDensityBound
+public import CauchyMoments.JacobiReverseBound
+public import CauchyMoments.CauchyDensityTailBound
+public import CauchyMoments.CauchyScaledMomentLimit
+public import CauchyMoments.CauchyAbsoluteMomentIntegrability
+public import CauchyMoments.HermitianAbsoluteMoment
+public import CauchyMoments.CauchyScaledMomentNegligible
+public import CauchyMoments.Proposition63
+
+public import CauchyMoments.HermitianRealMomentBridge
+public import CauchyMoments.Theorem62

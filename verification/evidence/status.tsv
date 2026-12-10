@@ -1,0 +1,10 @@
+check	exit	seconds
+dependency-pins	0	4
+sandbox	0	2
+read-only-dependency-cache	0	2
+container-tools	0	2
+build	0	130
+comparator	0	424
+axioms	0	13
+comparator-nanoda	0	463
+kernel-replay	0	13

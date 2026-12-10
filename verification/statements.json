@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "statements": [
+    {
+      "declaration": "PaperComparator.theorem1_2",
+      "provider": "LaguerrePolyaEvolutions.theorem1_2_proved",
+      "paper": "Theorem 1.2",
+      "status": "proved",
+      "external_hypotheses": [],
+      "signature": "theorem theorem1_2 :\n    (∀ (θ : ℝ) (κ : PositiveBranch) (g : EPlus),\n      ∃! μ : ProbabilityMeasure (Path EPlus),\n        AdmitsLaw Subtype.val (positiveDrift θ κ) Q g μ) ∧\n    (∀ (a b : ℝ) (g : E),\n      ∃! μ : ProbabilityMeasure (Path E),\n        AdmitsLaw Subtype.val (signedDrift a b) (fun f z w => 2 * Q f z w) g μ)",
+      "signature_token_sha256": "743745df18e9d767c20ca0faf8553e85065e1efc787dafcc44f1eb7473f8f00c"
+    },
+    {
+      "declaration": "PaperComparator.corollary1_4",
+      "provider": "LaguerrePolyaEvolutions.corollary1_4_proved",
+      "paper": "Corollary 1.4",
+      "status": "proved",
+      "external_hypotheses": [
+        "IsAhnEnsembleLaw specifies the comparison law; existence is supplied by ahnEnsembleExists_proved",
+        "WeakSolution with the prescribed exp(-z) start"
+      ],
+      "signature": "theorem corollary1_4 :\n    ∀ (ξ : ProbabilityMeasure LinePath), IsAhnEnsembleLaw ξ →\n      ∀ (Ω : Type) (m : MeasurableSpace Ω), letI : MeasurableSpace Ω := m\n      ∀ (P : ProbabilityMeasure Ω) (F : Filtration Time m) (X : Ω → Path EPlus),\n        WeakSolution Subtype.val (positiveDrift 0 .gl) Q P F X →\n        (∀ᵐ ω ∂(P : Measure Ω), ∀ z : ℂ, (X ω 0).1.1 z = Complex.exp (-z)) →\n        ∃ roots logs : Ω → C(Set.Ioi (0 : Time), ℕ → ℝ),\n          Measurable roots ∧ Measurable logs ∧\n          (∀ᵐ ω ∂(P : Measure Ω), ∀ t : Set.Ioi (0 : Time),\n            (Monotone (roots ω t) ∧ (∀ i, 0 < roots ω t i) ∧\n              ∀ x : ℝ, 0 < x → {i : ℕ | roots ω t i = x}.encard =\n                analyticOrderAt ((X ω t.1).1 : ℂ → ℂ) (x : ℂ)) ∧\n            ∀ i, logs ω t i = -Real.log (roots ω t i)) ∧\n          (P : Measure Ω).map logs = (ξ : Measure LinePath)",
+      "signature_token_sha256": "189e72e75de62bea512ca868c4ad8708f135724defaa89261f5ee45f99c99c67"
+    },
+    {
+      "declaration": "PaperComparator.ahnEnsembleExists",
+      "provider": "LaguerrePolyaEvolutions.ahnEnsembleExists_proved",
+      "paper": "Definition 1.3 existence",
+      "status": "proved",
+      "external_hypotheses": [],
+      "signature": "theorem ahnEnsembleExists :\n    ∃ ξ : ProbabilityMeasure C(Set.Ioi (0 : Time), ℕ → ℝ),\n      ∃ μ : (n : ℕ) → PathLaw (Fin (n + 1) → ℝ),\n        (∀ n, ∃ matrixLaw : PathLaw (ComplexMatrix (n + 1)),\n          startsAt matrixLaw 1 ∧ solvesGLMatrix 0 matrixLaw ∧\n          graphLaw\n            (fun (Y : Path (ComplexMatrix (n + 1))) (p : Path (Fin (n + 1) → ℝ)) =>\n              ∀ t : Time, ∃ x : WPlus (n + 1),\n                squaredSingularValues (Y (t / 4)) x ∧ (∀ i, 0 < x.1 i) ∧\n                ∀ i, p t i = Real.log (x.1 i) - ((n + 1 : ℕ) : ℝ) * (t : ℝ) / 2 -\n                  Real.log ((n + 1 : ℕ) : ℝ))\n            matrixLaw (μ n)) ∧\n        ∀ (k : ℕ) (ε T : Time) (hε : 0 < ε), ε < T →\n          Tendsto (fun n : ℕ => (μ (k + n)).map\n            (restrictFinite ε T (k := k + 1) (by omega))) atTop\n            (𝓝 (ξ.map (restrictInfinite (k := k + 1) hε)))",
+      "signature_token_sha256": "58893c03c061b26b4ae1522ebf0019855e45977c23fe59e4d8fac9b5b67cb8f7"
+    }
+  ],
+  "meaning_carrying_modules": [
+    "LaguerrePolyaEvolutions.Statements",
+    "GLNSpde.Draft.States",
+    "GLNSpde.Draft.Processes",
+    "GLNSpde.Draft.MatrixModel"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

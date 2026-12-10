@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ComparatorChecks.Challenge",
+  "solution_module": "ComparatorChecks.Solution",
+  "theorem_names": [
+    "PaperComparator.theorem1_2",
+    "PaperComparator.corollary1_4",
+    "PaperComparator.ahnEnsembleExists"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

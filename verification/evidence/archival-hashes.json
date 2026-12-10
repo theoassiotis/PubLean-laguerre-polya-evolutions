@@ -1,0 +1,26 @@
+{
+  "status.tsv": {
+    "sha256": "b15e25ef0984af84368e93fa5504ecb75005f452fabbeddb2f5b1ce9c0c9ba93",
+    "transformation": "verbatim execution-log excerpt"
+  },
+  "axioms.txt": {
+    "sha256": "c54de3a01ce81519004d17c319c205d2ea25e81d6200d266f73eaf9cd6cc13c2",
+    "transformation": "verbatim execution-log excerpt"
+  },
+  "default-verdict.txt": {
+    "sha256": "0604b0794a8a851179e2be298b07320a2e5ce9ac84223b4f50f53009afc15bc8",
+    "transformation": "verbatim execution-log excerpt"
+  },
+  "nanoda-verdict.txt": {
+    "sha256": "575df529add9651ee1b9ced19dde73cc4ce9c5dbff11dbff5e8be20105f2407d",
+    "transformation": "verbatim execution-log excerpt"
+  },
+  "build.txt": {
+    "sha256": "4f2063106a55a8e38724ab6ce3aaa6744bd201f8cb4e153b669566f309faa864",
+    "transformation": "verbatim execution-log excerpt"
+  },
+  "toolchain.txt": {
+    "sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+    "transformation": "verbatim execution-log excerpt"
+  }
+}

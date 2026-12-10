@@ -1,0 +1,46 @@
+import LaguerrePolyaEvolutions
+import GLNSpde.Entire.PositivePathLimit
+import GLNSpde.Entire.SignedCanonical
+import GLNSpde.Entire.RiderValkoLimitSPDE
+import GLNSpde.Entire.HPLimitSPDE
+import GLNSpde.Stochastic.ComplexCompensator
+import GLNSpde.Stochastic.PathCylinderExt
+import GLNSpde.Stochastic.BoundedLocalMartingale
+import OrbitalBetaRandomEntire.AnalyticExport
+import LaguerreEvolution.Internal.ClosedExitStoppingApproximation
+import MatrixBougerol.GeneralContinuousVectorIto
+import InterlacingDiffusions.Analysis.KarlinMcGregor
+import InterlacingDiffusions.Stochastic.TimeDependentItoC12Canonical
+import Mathlib.Probability.Distributions.Exponential
+import Mathlib.Probability.ProductMeasure
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+
+open GLNSpde.Draft LaguerrePolyaEvolutions
+
+#check (GLNSpde.positiveCanonicalHomeomorph : UpsilonPlus ≃ₜ EPlus)
+#check (GLNSpde.signedCanonicalHomeomorph : Upsilon ≃ₜ E)
+#check GLNSpde.finiteGLPolynomial_tendsto_iff_enhanced
+#check GLNSpde.glSPDE_of_glEnhancedPathLimit
+#check GLNSpde.rvLimitSPDE_of_enhanced_positive_path_limit_successor
+#check GLNSpde.hpSPDE_of_enhanced_signed_path_limit_successor
+#check GLNSpde.pathMeasure_ext_of_finset_rectangles
+#check GLNSpde.complex_compensatedProduct_ito
+#check GLNSpde.martingale_stoppedLocal_of_ae_uniformBound
+#check OrbitalBetaRandomEntire.tendstoLocallyUniformlyOn_normalizedRootProduct
+#check LaguerreGeneral.Internal.itoTerminalIsometry_energy
+#check LaguerreGeneral.Internal.continuous_martingale_closed_exit_mean
+#check MatrixBougerol.GeneralContinuousVectorIto.continuous_vector_ito_C2_fixedTime
+#check MatrixBougerol.ContinuousFiniteDriverStateCovariation.continuous_finite_driver_state_covariation_tendstoInMeasure
+#check InterlacingDiffusions.integral_ordered_andreief
+#check InterlacingDiffusions.Stochastic.timeDependent_ito_C12_finiteVariation_continuous
+#check MeasureTheory.Measure.infinitePi_map_eval
+#check ProbabilityTheory.expMeasure
+#check MeasureTheory.iteratedDeriv_charFun
+
+#print axioms GLNSpde.positiveCanonicalHomeomorph
+#print axioms GLNSpde.signedCanonicalHomeomorph
+#print axioms GLNSpde.glSPDE_of_glEnhancedPathLimit
+#print axioms GLNSpde.rvLimitSPDE_of_enhanced_positive_path_limit_successor
+#print axioms GLNSpde.hpSPDE_of_enhanced_signed_path_limit_successor
+#print axioms GLNSpde.pathMeasure_ext_of_finset_rectangles
+#print axioms MatrixBougerol.GeneralContinuousVectorIto.continuous_vector_ito_C2_fixedTime

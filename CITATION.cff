@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical paper when using this formalisation."
+type: software
+license: Apache-2.0
+title: "Stochastic evolutions on Laguerre–Pólya functions: Lean formalisation"
+authors:
+  - family-names: Assiotis
+    given-names: Theodoros
+  - family-names: Li
+    given-names: Fengyi
+preferred-citation:
+  type: article
+  title: "On some stochastic evolutions on Laguerre–Pólya functions"
+  authors:
+    - family-names: Assiotis
+      given-names: Theodoros
+    - family-names: Li
+      given-names: Fengyi
+  year: 2026
+  url: "https://arxiv.org/abs/2611.08073v1"

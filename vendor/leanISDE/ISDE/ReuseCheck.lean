@@ -1,0 +1,168 @@
+import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
+import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+import Mathlib.MeasureTheory.Measure.Prokhorov
+import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import Mathlib.Probability.BrownianMotion.Basic
+import Mathlib.Analysis.SpecialFunctions.Bessel
+import Mathlib.Topology.UniformSpace.CompactConvergence
+import LaguerreEvolution.Internal.FaithfulFilteredBrownianBasis
+import LaguerreEvolution.Internal.ContinuousLocalItoObject
+import LaguerreEvolution.Internal.ContinuousLocalItoFiniteEnergy
+import LaguerreEvolution.Internal.BoundedItoCrossVariation
+import LaguerreEvolution.Internal.BoundedStoppedMartingaleLimits
+import LaguerreEvolution.Internal.FULLWeakStartLaguerreSourceSDE
+import LaguerreEvolution.Internal.DixonAndersonNonnegativeKernel
+import LaguerreEvolution.Internal.DixonAndersonBoundaryKernel
+import OrbitalBeta.Boundary.MainResults
+import OrbitalBeta.Foundations.CoherentCorrespondence
+import OrbitalBeta.Foundations.DownRowKernel
+import OrbitalBeta.Foundations.OmegaChart
+import OrbitalBeta.Foundations.WeightedTraceRatio
+import MatrixBougerol.GeneralL2PicardSDE
+import MatrixBougerol.GeneralLocalSDEUniqueness
+import MatrixBougerol.GeneralSDETransitionKernel
+import MatrixBougerol.ContinuousMatrixItoProduct
+import MatrixBougerol.BrownianCharacterizationAssembly
+import MatrixBougerol.CharacteristicIncrementLaw
+import MatrixBougerol.MultiplicativeReversalItoSDE
+import MatrixBougerol.Theorem11
+import MatrixBougerol.HuaPickrellSpectralTransport
+import InterlacingDiffusions.Stochastic.VectorItoFiniteVariationLocal
+import InterlacingDiffusions.Stochastic.CompactStoppedIto
+import InterlacingDiffusions.Analysis.KarlinMcGregor
+import InterlacingDiffusions.Kernel.Doob
+import InterlacingDiffusions.Kernel.BrownianIntertwining
+import InterlacingDiffusions.Kernel.MarkovFunctionsNatural
+import CauchyMoments.WeylIntegration
+import CauchyMoments.RealBessel
+import CauchyMoments.Theorem61
+import OV.CanonicalProduct
+import OV.Forward
+import OV.Definitions
+import OV.InverseLaguerreConsistency
+import OrbitalBetaRandomEntire.AnalyticExport
+import OrbitalBetaRandomEntire.EnsembleApplicationAdapter
+
+/-! Receiving-project checks for the pinned reuse candidates.
+Run this module explicitly so the statement build does not require its proof closures. -/
+
+#check @ContinuousMap.measurable_iff_eval
+#print axioms ContinuousMap.measurable_iff_eval
+#check @ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn
+#print axioms ContinuousMap.tendsto_iff_forall_isCompact_tendstoUniformlyOn
+#check @ContinuousMap.continuous_postcomp
+#print axioms ContinuousMap.continuous_postcomp
+#check @tendsto_pi_nhds
+#print axioms tendsto_pi_nhds
+#check @MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto
+#print axioms MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto
+#check @isCompact_closure_of_isTightMeasureSet
+#print axioms isCompact_closure_of_isTightMeasureSet
+#check @MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
+#print axioms MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
+#check @ProbabilityTheory.IsPreBrownianReal.hasLaw_sub
+#print axioms ProbabilityTheory.IsPreBrownianReal.hasLaw_sub
+#check @Complex.besselJ
+#print axioms Complex.besselJ
+#check @LaguerreGeneral.Internal.exists_faithful_filtered_brownian_basis
+#print axioms LaguerreGeneral.Internal.exists_faithful_filtered_brownian_basis
+#check @LaguerreGeneral.Internal.continuousLocalIto_spec
+#print axioms LaguerreGeneral.Internal.continuousLocalIto_spec
+#check @LaguerreGeneral.Internal.continuousLocalIto_martingale_of_finiteEnergy
+#print axioms LaguerreGeneral.Internal.continuousLocalIto_martingale_of_finiteEnergy
+#check @LaguerreGeneral.Internal.bounded_ito_weighted_cross_limits
+#print axioms LaguerreGeneral.Internal.bounded_ito_weighted_cross_limits
+#check @LaguerreGeneral.Internal.continuous_martingale_bounded_time_limit
+#print axioms LaguerreGeneral.Internal.continuous_martingale_bounded_time_limit
+#check @LaguerreGeneral.Internal.exists_weak_start_laguerre_source_sde
+#print axioms LaguerreGeneral.Internal.exists_weak_start_laguerre_source_sde
+#check @LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_strict
+#print axioms LaguerreGeneral.Internal.dixonAndersonNonnegativeKernel_strict
+#check @LaguerreGeneral.Internal.continuous_dixonAndersonBoundaryFamily
+#print axioms LaguerreGeneral.Internal.continuous_dixonAndersonBoundaryFamily
+#check @OrbitalBeta.boundaryInterface
+#print axioms OrbitalBeta.boundaryInterface
+#check @OrbitalBeta.mainResults
+#print axioms OrbitalBeta.mainResults
+#check @OrbitalBeta.Foundations.existsUnique_coherent_row_extension
+#print axioms OrbitalBeta.Foundations.existsUnique_coherent_row_extension
+#check @OrbitalBeta.Foundations.finiteOrbitalRowKernel
+#print axioms OrbitalBeta.Foundations.finiteOrbitalRowKernel
+#check @OrbitalBeta.Foundations.omegaDeltaHomeomorph
+#print axioms OrbitalBeta.Foundations.omegaDeltaHomeomorph
+#check @OrbitalBeta.Foundations.normalizedGammaTrace_law
+#print axioms OrbitalBeta.Foundations.normalizedGammaTrace_law
+#check @OrbitalBeta.Foundations.tendstoInMeasure_gammaAverage
+#print axioms OrbitalBeta.Foundations.tendstoInMeasure_gammaAverage
+#check @MatrixBougerol.GeneralL2PicardSDE.exists_general_sde
+#print axioms MatrixBougerol.GeneralL2PicardSDE.exists_general_sde
+#check @MatrixBougerol.GeneralLocalSDEUniqueness.globally_lipschitz_pathwise_unique
+#print axioms MatrixBougerol.GeneralLocalSDEUniqueness.globally_lipschitz_pathwise_unique
+#check @MatrixBougerol.GeneralSDETransitionLaw.exists_continuous_transition_kernels
+#print axioms MatrixBougerol.GeneralSDETransitionLaw.exists_continuous_transition_kernels
+#check @MatrixBougerol.ContinuousMatrixItoProduct.continuous_matrix_product_ito
+#print axioms MatrixBougerol.ContinuousMatrixItoProduct.continuous_matrix_product_ito
+#check @MatrixBougerol.BrownianCharacterizationAssembly.brownian_family_of_projection_event_laws
+#print axioms MatrixBougerol.BrownianCharacterizationAssembly.brownian_family_of_projection_event_laws
+#check @MatrixBougerol.CharacteristicIncrementLaw.gaussianLaw_and_indep_of_spectral_martingales
+#print axioms MatrixBougerol.CharacteristicIncrementLaw.gaussianLaw_and_indep_of_spectral_martingales
+#check @MatrixBougerol.MultiplicativeReversalIto.multiplicative_reverse_sde
+#print axioms MatrixBougerol.MultiplicativeReversalIto.multiplicative_reverse_sde
+#check @MatrixBougerol.Theorem11.matrix_bougerol_infinite_time_law
+#print axioms MatrixBougerol.Theorem11.matrix_bougerol_infinite_time_law
+#check @MatrixBougerol.HuaPickrellSpectralTransport.map_matrixMeasure_classStatistic_eq_ordered
+#print axioms MatrixBougerol.HuaPickrellSpectralTransport.map_matrixMeasure_classStatistic_eq_ordered
+#check @InterlacingDiffusions.Stochastic.vector_ito_C2_finiteVariation_continuous
+#print axioms InterlacingDiffusions.Stochastic.vector_ito_C2_finiteVariation_continuous
+#check @InterlacingDiffusions.Stochastic.compactCanonicalIto_closed_exit_prefix_sum_mean
+#print axioms InterlacingDiffusions.Stochastic.compactCanonicalIto_closed_exit_prefix_sum_mean
+#check @InterlacingDiffusions.weightedKernel_intertwining
+#print axioms InterlacingDiffusions.weightedKernel_intertwining
+#check @InterlacingDiffusions.brownianLiveKernel_gaussianDyson_intertwining
+#print axioms InterlacingDiffusions.brownianLiveKernel_gaussianDyson_intertwining
+#check @InterlacingDiffusions.integral_ordered_andreief
+#print axioms InterlacingDiffusions.integral_ordered_andreief
+#check @InterlacingDiffusions.integral_determinantKernel_comp
+#print axioms InterlacingDiffusions.integral_determinantKernel_comp
+#check @InterlacingDiffusions.markovFunctions_natural_markov
+#print axioms InterlacingDiffusions.markovFunctions_natural_markov
+#check @CauchyMoments.lintegral_hermitianEntryMeasure_eq_ordered_spectral
+#print axioms CauchyMoments.lintegral_hermitianEntryMeasure_eq_ordered_spectral
+#check @CauchyMoments.realBesselJ_coe
+#print axioms CauchyMoments.realBesselJ_coe
+#check @CauchyMoments.tendstoLocallyUniformlyOn_scaledCauchyDensity
+#print axioms CauchyMoments.tendstoLocallyUniformlyOn_scaledCauchyDensity
+#check @OV.canonicalProduct_hasProdLocallyUniformlyOn
+#print axioms OV.canonicalProduct_hasProdLocallyUniformlyOn
+#check @OV.Conditions.converges
+#print axioms OV.Conditions.converges
+#check @OV.Conditions
+#print axioms OV.Conditions
+#check @OV.E
+#print axioms OV.E
+#check @OV.Converges
+#print axioms OV.Converges
+#check @OV.Ensembles.inverseLaguerre_consistent
+#print axioms OV.Ensembles.inverseLaguerre_consistent
+#check @OrbitalBetaRandomEntire.native_coherent_ae_scaled_characteristic_on_compacts
+#print axioms OrbitalBetaRandomEntire.native_coherent_ae_scaled_characteristic_on_compacts
+#check @OrbitalBetaRandomEntire.nativeInverseLaguerreArrayLaw_rowMeasure
+#print axioms OrbitalBetaRandomEntire.nativeInverseLaguerreArrayLaw_rowMeasure
+#check @OrbitalBetaRandomEntire.nativeInverseLaguerre_ae_tendsto_function
+#print axioms OrbitalBetaRandomEntire.nativeInverseLaguerre_ae_tendsto_function
+#check @OrbitalBetaRandomEntire.nativeHuaPickrellArrayLaw_rowMeasure
+#print axioms OrbitalBetaRandomEntire.nativeHuaPickrellArrayLaw_rowMeasure
+
+open MeasureTheory ProbabilityTheory LaguerreGeneral.Internal
+
+example (n : ℕ) :
+    ∃ P : Measure (FaithfulBrownianSpace n), IsProbabilityMeasure P ∧
+      Nonempty (SourceBrownianBasis n (FaithfulBrownianSpace n) P) :=
+  exists_faithful_filtered_brownian_basis n
+
+noncomputable example (t : OrbitalBeta.Draft.PositiveTheta) : OrbitalBeta.Draft.BoundaryInterface t :=
+  OrbitalBeta.boundaryInterface t
+
+example {size : ℕ → ℕ} {x : (n : ℕ) → OV.Tuple (size n)} {ω : OV.Parameters}
+    (h : OV.Conditions x ω) : OV.Converges x ω :=
+  h.converges

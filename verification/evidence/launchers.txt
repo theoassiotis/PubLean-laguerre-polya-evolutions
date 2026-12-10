@@ -1,0 +1,11 @@
+Historical launcher outcomes on 6 December 2026
+
+The initial host Bubblewrap probe failed to set up a user-ID map.
+The first container build attempt was stopped with exit 143 after an incomplete
+dependency cache triggered dependency rebuilding. Neither attempt produced a
+Comparator verdict. The successful runs used a complete read-only dependency
+cache and nested Bubblewrap in an offline non-root container.
+
+The runner requested CPU affinity on two CPU IDs. The effective container
+cgroup retained a quota of four CPU equivalents. The checks ran sequentially.
+The scoped MainTheorems kernel replay returned exit 0 with empty stdout.

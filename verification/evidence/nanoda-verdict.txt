@@ -1,0 +1,15 @@
+Resolving dependencies
+Building ComparatorChecks.Challenge
+warning: ComparatorChecks/Challenge.lean:11:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:20:8: declaration uses `sorry`
+warning: ComparatorChecks/Challenge.lean:36:8: declaration uses `sorry`
+Build completed successfully (3304 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.theorem1_2, PaperComparator.corollary1_4, PaperComparator.ahnEnsembleExists, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Challenge
+Building ComparatorChecks.Solution
+Build completed successfully (6258 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PaperComparator.theorem1_2, PaperComparator.corollary1_4, PaperComparator.ahnEnsembleExists, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChecks.Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
